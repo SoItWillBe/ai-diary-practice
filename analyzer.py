@@ -23,6 +23,8 @@ def run_openai(prompt, api_key):
     llm = ChatOpenAI(model=OPENAI_MODEL,
         stream_usage = True,
         api_key=api_key,
+        timeout=60,
+        max_retries=2
     )
     llm = llm.with_structured_output(schemas.OutputMessage)
     return llm.invoke(prompt)
