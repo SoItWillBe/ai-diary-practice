@@ -1,0 +1,17 @@
+[
+    {
+        "inputs": {
+            "message": "Today I feel happy."
+        }
+    },
+    {
+        "inputs": {
+            "message": "Today I bought groceries."
+        }
+    },
+    {
+        "inputs": {
+            "message": "I'm excited about my new job, but afraid of failing."
+        }
+    }
+]
