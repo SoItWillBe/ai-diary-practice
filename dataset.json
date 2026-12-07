@@ -1,17 +1,58 @@
 [
     {
         "inputs": {
-            "message": "Today I feel happy."
+            "message": "I spent three weeks preparing the presentation. When my manager dismissed it without even looking at it, I clenched my fists and walked out."
+        },
+        "outputs": {
+            "expected_emotions": ["anger"]
         }
     },
     {
         "inputs": {
-            "message": "Today I bought groceries."
+            "message": "Wonderful. Another evening spent fixing someone else's mistakes. I'm really getting tired of this."
+        },
+        "outputs": {
+            "expected_emotions": ["annoyance"]
         }
     },
     {
         "inputs": {
-            "message": "I'm excited about my new job, but afraid of failing."
+            "message": "Everyone expected me to be angry about the decision, but I'm actually relieved that it's finally over."
+        },
+        "outputs": {
+            "expected_emotions": ["relief"]
+        }
+    },
+    {
+        "inputs": {
+            "message": "My colleague was furious after the meeting. I was curious about what had happened because nobody explained anything to me."
+        },
+        "outputs": {
+            "expected_emotions": ["curiosity"]
+        }
+    },
+    {
+        "inputs": {
+            "message": "I was nervous before the interview. When they told me I got the job, I felt relieved and proud of myself."
+        },
+        "outputs": {
+            "expected_emotions": ["nervousness", "relief", "pride"]
+        }
+    },
+    {
+        "inputs": {
+            "message": "I woke up, made coffee, sat by the window for an hour and went back to bed. Nothing else to write today."
+        },
+        "outputs": {
+            "expected_emotions": []
+        }
+    },
+    {
+        "inputs": {
+            "message": "I'm afraid of making mistakes at work. I keep checking everything repeatedly because of that fear. How can I stop doing this?"
+        },
+        "outputs": {
+            "expected_emotions": ["fear"]
         }
     }
 ]
