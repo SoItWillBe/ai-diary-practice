@@ -64,7 +64,7 @@ def save_report_as_json(report) -> bool:
     output_path = reports_dir / "error_analysis.json"
 
     with output_path.open("w", encoding="utf-8") as file:
-        json.dump(report, file, ensure_ascii=False)
+        json.dump(report, file, ensure_ascii=False, indent=4)
     return True
 
 if __name__ == "__main__":
