@@ -1,8 +1,9 @@
 import asyncio
+import json
 from datetime import timezone, datetime
+from pathlib import Path
 from langsmith import Client
 from config import LANGSMITH_API_KEY, LANGSMITH_ENDPOINT
-from pprint import pprint
 
 project_id = "9cdfbdda-e3da-45be-a80e-5734a9c2c5a9"
 
@@ -57,6 +58,15 @@ async def main():
 
     return result
 
+def save_report_as_json(report) -> bool:
+    reports_dir = Path("reports")
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    output_path = reports_dir / "error_analysis.json"
+
+    with output_path.open("w", encoding="utf-8") as file:
+        json.dump(report, file, ensure_ascii=False)
+    return True
+
 if __name__ == "__main__":
-    result = asyncio.run(main())
-    pprint(result)
+    report = asyncio.run(main())
+    save_report_as_json(report)
