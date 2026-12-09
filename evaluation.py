@@ -37,7 +37,6 @@ def evidence_correctness(inputs: dict, outputs: dict) -> bool:
         for evidence in emotion["evidence"]:
             if not evidence.strip() or evidence not in message:
                 return False
-
     return True
 
 
@@ -45,14 +44,23 @@ def app_to_evaluate(inputs: dict) -> dict:
     user_input = inputs["message"]
     prompt = prepare_prompt("./prompt.md",user_input)
     response = run_openai(prompt)
-
     return response.model_dump()
 
+
+def emotion_correctness(
+    outputs: dict,
+    reference_outputs: dict
+) -> bool:
+    actual = set()
+    for emotion in outputs["emotions"]:
+        actual.add(emotion["name"])
+    expected = set(reference_outputs["expected_emotions"])
+    return actual == expected
 
 result = evaluate(
     app_to_evaluate,
     data=dataset_name,
-    evaluators=[evidence_correctness],
+    evaluators=[evidence_correctness, emotion_correctness],
     experiment_prefix="ai_diary_baseline",
     max_concurrency=1,
     client=client
